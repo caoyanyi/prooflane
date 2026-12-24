@@ -60,5 +60,6 @@ ssh -L 4141:127.0.0.1:4141 user@server
 - [开发及版本路线](docs/03-roadmap.zh-CN.md)：v0.2 回归与 CLI、v0.3 原生协议与任务包、v0.4 团队与持续评测。
 - [架构与操作](docs/04-architecture-and-operations.zh-CN.md)：备份恢复、安全边界与常用操作。
 - [验证记录](docs/05-validation.zh-CN.md)：自动化测试和实际启动结果。
+- [两个月自动 TDD 迭代](docs/06-autonomous-iterations.zh-CN.md)：每天 09:00/16:00 限时开发、每 3 天目标发布、RED/GREEN 门禁、状态和停止命令。
 
 这是 MIT 开源的单用户 MVP；无遥测和自动公开上传，不保证 Star 增长。详细能力边界和 Docker 用法见 [英文 README](README.md)。代码仓库：[caoyanyi/prooflane](https://github.com/caoyanyi/prooflane)。

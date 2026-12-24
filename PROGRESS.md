@@ -16,4 +16,4 @@ Docker packaging is provided but not runtime-verified: the external Node base-im
 
 Live service: `systemctl status prooflane`; logs: `journalctl -u prooflane -n 80 --no-pager`. Detached check state: `.runtime/check.status`; check log: `.runtime/check.log`; browser log: `.runtime/e2e.log`.
 
-The background server and checks survive terminal disconnects. New development work still requires an active assistant process/session. Later roadmap versions are design plans, not completed features.
+The background server and checks survive terminal disconnects. The owner subsequently authorized a two-month development campaign using separately scheduled, bounded Codex CLI sessions. See `docs/06-autonomous-iterations.zh-CN.md` for the current dates, TDD gates and stop controls. Planned future features remain incomplete until their candidate has passed all gates and been published.

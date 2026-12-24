@@ -1,0 +1,43 @@
+{
+  "scope": "autonomous iteration infrastructure",
+  "recordedAt": "2026-12-24T07:51:34.067559+00:00",
+  "testsFirst": true,
+  "evidence": [
+    {
+      "log": "bootstrap-red.log",
+      "exitCode": 1,
+      "sha256": "349a6f064314245ddbaa0d53a82c58f223f96482746d28faf787b4195fb5a682",
+      "meaning": "Tests were added before policy module existed."
+    },
+    {
+      "log": "bootstrap-green.log",
+      "exitCode": 0,
+      "sha256": "83166b089fbcb82fac63f22522fa6ae99bb5e46368cd35d756277fd463dd6346",
+      "meaning": "Initial calendar and path-policy tests passed."
+    },
+    {
+      "log": "gates-red.log",
+      "exitCode": 1,
+      "sha256": "41eccccafa7182fc8835dab10ed060e1e928020a89e4c1e819ecaa1d16add2b4",
+      "meaning": "Behavioral failure: claimed-ready candidate without completed gates was accepted."
+    },
+    {
+      "log": "gates-green.log",
+      "exitCode": 0,
+      "sha256": "d92460406e14331f5e803d52f54e59ecdb528f16612d2edc638bec9f66e51427",
+      "meaning": "16 controller/policy tests passed after gate fix."
+    }
+  ],
+  "fullVerification": {
+    "productTests": 12,
+    "automationTests": 16,
+    "browserTests": 2,
+    "typecheck": "passed",
+    "productionBuild": "passed"
+  },
+  "limitations": [
+    "Initial bootstrap red was a missing-module failure. The later publication-gate red was an actual failing behavioral assertion.",
+    "Only controller infrastructure is complete; planned product features remain pending.",
+    "Full local logs are private and not uploaded."
+  ]
+}

@@ -67,7 +67,7 @@ cat .runtime/check.status
 tail -f .runtime/check.log
 ```
 
-Background execution keeps the application and verification running. It does not make an AI assistant continue writing new code after its conversation or host process has stopped.
+These scripts keep the application and verification running. The owner separately authorized a finite autonomous development campaign: see [schedule, TDD gates and stop controls](docs/06-autonomous-iterations.zh-CN.md). That campaign uses its own `prooflane-iterate.timer`, isolated worktrees and bounded Codex CLI sessions.
 
 ## Development & verification
 

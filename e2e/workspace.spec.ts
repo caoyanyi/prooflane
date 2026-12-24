@@ -88,7 +88,10 @@ test("starter demo renders on desktop and mobile with no external network depend
   });
   await expect(page.locator(".matrix tbody tr")).toHaveCount(6);
   await page.setViewportSize({ width: 1440, height: 1100 });
-  await page.screenshot({ path: "docs/preview.png", fullPage: true });
+  await page.screenshot({
+    path: process.env.PROOFLANE_PREVIEW_PATH ?? "docs/preview.png",
+    fullPage: true,
+  });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.screenshot({ path: "test-results/mobile.png", fullPage: true });
   expect(
