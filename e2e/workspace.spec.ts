@@ -44,10 +44,12 @@ test("a developer can edit a model and suite, evaluate, inspect, export and relo
   await expect(dialog).not.toBeVisible();
   await page.getByRole("button", { name: "Compare", exact: true }).click();
   await page
-    .getByLabel("TEST SUITE", {exact:true})
+    .getByLabel("TEST SUITE", { exact: true })
     .selectOption({ label: "Browser smoke suite" });
   await page.getByRole("button", { name: "Run evaluation" }).click();
-  await expect(page.locator(".results .status")).toHaveText("completed",{timeout:15000});
+  await expect(page.locator(".results .status")).toHaveText("completed", {
+    timeout: 15000,
+  });
   await expect(page.locator(".matrix .cell-status").first()).toHaveText(
     "passed",
   );
@@ -63,9 +65,13 @@ test("a developer can edit a model and suite, evaluate, inspect, export and relo
   await page.locator(".history-row").first().click();
   await expect(page.locator(".results .status")).toHaveText("completed");
   expect(errors).toEqual([]);
-  await page.getByRole('button',{name:'Models',exact:true}).click();
-  await page.getByRole('button',{name:'Delete Browser fixture',exact:true}).click();
-  await expect(page.getByRole('heading',{name:'Browser fixture'})).not.toBeVisible();
+  await page.getByRole("button", { name: "Models", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Delete Browser fixture", exact: true })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Browser fixture" }),
+  ).not.toBeVisible();
 });
 test("starter demo renders on desktop and mobile with no external network dependencies", async ({
   page,
@@ -77,7 +83,9 @@ test("starter demo renders on desktop and mobile with no external network depend
   await page.goto("/");
   await page.getByRole("button", { name: "Use demo", exact: true }).click();
   await page.getByRole("button", { name: "Run evaluation" }).click();
-  await expect(page.locator(".results .status")).toHaveText("completed",{timeout:15000});
+  await expect(page.locator(".results .status")).toHaveText("completed", {
+    timeout: 15000,
+  });
   await expect(page.locator(".matrix tbody tr")).toHaveCount(6);
   await page.setViewportSize({ width: 1440, height: 1100 });
   await page.screenshot({ path: "docs/preview.png", fullPage: true });

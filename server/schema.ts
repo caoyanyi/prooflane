@@ -46,8 +46,11 @@ export const assertionSchema = z
   })
   .strict()
   .superRefine((a, ctx) => {
-    if (a.type === 'json_keys' && !a.value?.split(',').some(k => k.trim()))
-      ctx.addIssue({code:'custom',message:'Specify at least one JSON key'});
+    if (a.type === "json_keys" && !a.value?.split(",").some((k) => k.trim()))
+      ctx.addIssue({
+        code: "custom",
+        message: "Specify at least one JSON key",
+      });
     if (a.type !== "json" && !a.value?.trim())
       ctx.addIssue({
         code: "custom",

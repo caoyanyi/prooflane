@@ -47,7 +47,9 @@ export function summarize(results: Result[]) {
     r.latencyMs === null ? [] : [r.latencyMs],
   );
   const measured = results.filter((r) =>
-    ["passed", "failed", "error"].includes(r.status),
+    ["passed", "failed", "error", "cancelled", "interrupted"].includes(
+      r.status,
+    ),
   );
   return {
     total: results.length,

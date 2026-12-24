@@ -6,6 +6,10 @@ A local-first workspace to compare model outputs, check application-specific exp
 
 > Early MVP, v0.1.0. Demo results are deterministic fixtures, not real model benchmarks. No popularity or performance guarantees.
 
+[中文说明](README.zh-CN.md)
+
+![Prooflane workspace with explicitly simulated Demo results](docs/preview.png)
+
 ## Quick start
 
 Requires Node.js 24+ and npm.

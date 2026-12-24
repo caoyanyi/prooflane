@@ -11,6 +11,46 @@ import { demoModels, starterSuite } from "../server/seed.js";
 import { Store } from "../server/store.js";
 import { Worker } from "../server/worker.js";
 import type { Model, Run } from "../shared/types.js";
+import { summarize } from "../server/evaluate.js";
+test("cancelling an in-flight paid request preserves unknown cost without charging queued cells", async () => {
+  let received!: () => void;
+  const arrived = new Promise<void>((resolve) => {
+    received = resolve;
+  });
+  const f = await fixture((_req, _res) => received());
+  const store = new Store(":memory:");
+  const worker = new Worker(store);
+  try {
+    const run = store.createRun(
+      starterSuite,
+      [{ ...demoModels[0], provider: "openai", baseUrl: f.url, inputPrice: 1 }],
+      null,
+    );
+    worker.kick();
+    await arrived;
+    worker.cancel(run.id);
+    await worker.idle();
+    const saved = store.get<Run>("run", run.id)!;
+    assert.equal(saved.results[0].costUsd, null);
+    assert.equal(saved.results[1].costUsd, 0);
+    assert.equal(summarize(saved.results).unknownCost, true);
+    // Restart has the same accounting boundary: in-flight uncertain, undispatched free.
+    const interrupted = store.createRun(starterSuite, run.models, null);
+    interrupted.status = "running";
+    interrupted.results[0].status = "running";
+    store.put("run", interrupted);
+    store.recover();
+    const recovered = store.get<Run>("run", interrupted.id)!;
+    assert.equal(recovered.results[0].costUsd, null);
+    assert.equal(recovered.results[1].costUsd, 0);
+    assert.equal(summarize(recovered.results).unknownCost, true);
+  } finally {
+    worker.stop();
+    await worker.idle();
+    store.close();
+    await f.close();
+  }
+});
 async function fixture(
   handler: (req: IncomingMessage, res: ServerResponse, body: any) => void,
 ) {

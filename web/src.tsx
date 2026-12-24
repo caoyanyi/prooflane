@@ -527,8 +527,13 @@ function App() {
                         );
                         const unknown = cells.some(
                           (r) =>
-                            ["passed", "failed", "error"].includes(r.status) &&
-                            r.costUsd === null,
+                            [
+                              "passed",
+                              "failed",
+                              "error",
+                              "cancelled",
+                              "interrupted",
+                            ].includes(r.status) && r.costUsd === null,
                         );
                         const times = cells
                           .flatMap((r) =>
@@ -705,12 +710,41 @@ function App() {
                         Export full evidence <ChevronRight size={14} />
                       </button>
                     </div>
-                    {!active && <div className="export-footer"><span>A new run uses the current saved model and suite settings.</span><button className="text-btn" onClick={() => {
-                      if (!suites.some(s => s.id === run.suite.id) || run.models.some(m => !models.some(current => current.id === m.id))) { setError('Some original models or the suite were deleted. Select replacements above.'); return; }
-                      setSuiteId(run.suite.id); setSelected(run.models.map(m => m.id));
-                      setNotice('Current settings selected. Review the configuration above, then click Run evaluation to create a new run.');
-                      window.scrollTo({top:0, behavior:'smooth'});
-                    }}>Use current settings <ArrowRight size={14}/></button></div>}
+                    {!active && (
+                      <div className="export-footer">
+                        <span>
+                          A new run uses the current saved model and suite
+                          settings.
+                        </span>
+                        <button
+                          className="text-btn"
+                          onClick={() => {
+                            if (
+                              !suites.some((s) => s.id === run.suite.id) ||
+                              run.models.some(
+                                (m) =>
+                                  !models.some(
+                                    (current) => current.id === m.id,
+                                  ),
+                              )
+                            ) {
+                              setError(
+                                "Some original models or the suite were deleted. Select replacements above.",
+                              );
+                              return;
+                            }
+                            setSuiteId(run.suite.id);
+                            setSelected(run.models.map((m) => m.id));
+                            setNotice(
+                              "Current settings selected. Review the configuration above, then click Run evaluation to create a new run.",
+                            );
+                            window.scrollTo({ top: 0, behavior: "smooth" });
+                          }}
+                        >
+                          Use current settings <ArrowRight size={14} />
+                        </button>
+                      </div>
+                    )}
                     {showDetail && (
                       <div className="intro-note export-note">
                         <span>

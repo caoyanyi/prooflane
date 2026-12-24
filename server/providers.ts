@@ -1,7 +1,7 @@
 import { lookup } from "node:dns/promises";
 import { isIP } from "node:net";
 import { setTimeout as delay } from "node:timers/promises";
-import { starterSuite } from './seed.js';
+import { starterSuite } from "./seed.js";
 import type { Model, Suite, TestCase } from "../shared/types.js";
 export interface Completion {
   output: string;
@@ -101,9 +101,12 @@ export async function complete(
       sentiment: "POSITIVE",
       list: '["red","blue"]',
     };
-    const fixture = starterSuite.cases.some(c => c.id === test.id && c.prompt === test.prompt);
-    const output = !fixture ? 'Demo fixture unavailable. Connect a real model for custom cases.' :
-      model.model === "quick" && ["json", "math"].includes(test.id)
+    const fixture = starterSuite.cases.some(
+      (c) => c.id === test.id && c.prompt === test.prompt,
+    );
+    const output = !fixture
+      ? "Demo fixture unavailable. Connect a real model for custom cases."
+      : model.model === "quick" && ["json", "math"].includes(test.id)
         ? test.id === "json"
           ? "Ada is 36 years old."
           : "390"

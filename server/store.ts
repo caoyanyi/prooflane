@@ -87,6 +87,9 @@ export class Store {
         r.status = "interrupted";
         for (const c of r.results)
           if (["queued", "running"].includes(c.status)) {
+            const demo =
+              r.models.find((m) => m.id === c.modelId)?.provider === "demo";
+            c.costUsd = c.status === "running" && !demo ? null : 0;
             c.status = "interrupted";
             c.error =
               "Service restarted; request was not retried to avoid duplicate charges.";

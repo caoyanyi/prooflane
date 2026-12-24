@@ -24,9 +24,19 @@ export class Worker {
     if (!r) return;
     if (!["queued", "running"].includes(r.status)) return r;
     r.status = "cancelled";
-    for (const cell of r.results)
-      if (["queued", "running"].includes(cell.status))
+    for (const cell of r.results) {
+      if (["queued", "running"].includes(cell.status)) {
+        const sent = cell.status === "running";
+        const demo =
+          r.models.find((m) => m.id === cell.modelId)?.provider === "demo";
+        cell.costUsd = sent && !demo ? null : 0;
+        cell.error =
+          sent && !demo
+            ? "Request cancelled; provider cost is unknown."
+            : "Cancelled before dispatch or simulated request.";
         cell.status = "cancelled";
+      }
+    }
     this.store.put("run", r);
     if (this.active?.id === id) this.active.controller.abort();
     return r;

@@ -204,13 +204,11 @@ export function createApp(
       _next: express.NextFunction,
     ) => {
       if (error instanceof ZodError) {
-        res
-          .status(400)
-          .json({
-            error: error.issues
-              .map((i) => `${i.path.join(".")}: ${i.message}`)
-              .join("; "),
-          });
+        res.status(400).json({
+          error: error.issues
+            .map((i) => `${i.path.join(".")}: ${i.message}`)
+            .join("; "),
+        });
         return;
       }
       if (error instanceof SyntaxError) {

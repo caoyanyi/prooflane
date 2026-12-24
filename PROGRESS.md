@@ -6,11 +6,13 @@ Project: Prooflane v0.1.0. Local Git repository: `/data/prooflane`, branch `main
 - [x] Prioritized MVP requirements and v0.2 / v0.3 / v0.4 plans.
 - [x] Persistent evaluation API, adapters, rules, budget and recovery semantics.
 - [x] Compare / Models / Test suites / History interface and report exports.
-- [x] Core verification: 11 tests, type checks and production build.
+- [x] Core verification: 12 tests, type checks and production build.
 - [x] Browser workflows: 2 passing tests, desktop/mobile screenshots, no external UI requests.
 - [x] Detached verification verified; systemd service installed, active and enabled.
 - [x] Actual service restart: in-flight run interrupted without replay, queued run continued successfully.
-- [ ] Final documentation and clean Git checkpoint.
+- [x] Final documentation and local v0.1.0 release checkpoint.
+
+Docker packaging is provided but not runtime-verified: the external Node base-image download stalled and the build check was stopped. Native Node/systemd deployment is verified. No real paid provider credentials were used; protocol fixtures cover request compatibility.
 
 Live service: `systemctl status prooflane`; logs: `journalctl -u prooflane -n 80 --no-pager`. Detached check state: `.runtime/check.status`; check log: `.runtime/check.log`; browser log: `.runtime/e2e.log`.
 
