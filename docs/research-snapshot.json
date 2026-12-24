@@ -1,0 +1,51 @@
+{
+  "fetched_at": "2026-12-24T06:00:28.381035+00:00",
+  "method": "GitHub REST repository metadata; not a trending ranking or growth time series",
+  "repositories": [
+    {
+      "full_name": "ollama/ollama",
+      "html_url": "https://github.com/ollama/ollama",
+      "description": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.",
+      "stargazers_count": 191230,
+      "forks_count": 19847,
+      "pushed_at": "2026-12-24T04:44:23Z",
+      "archived": false
+    },
+    {
+      "full_name": "open-webui/open-webui",
+      "html_url": "https://github.com/open-webui/open-webui",
+      "description": "User-friendly AI Interface (Supports Ollama, OpenAI API, ...)",
+      "stargazers_count": 161892,
+      "forks_count": 23457,
+      "pushed_at": "2026-12-24T04:49:12Z",
+      "archived": false
+    },
+    {
+      "full_name": "langgenius/dify",
+      "html_url": "https://github.com/langgenius/dify",
+      "description": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
+      "stargazers_count": 163615,
+      "forks_count": 25954,
+      "pushed_at": "2026-12-24T05:57:57Z",
+      "archived": false
+    },
+    {
+      "full_name": "promptfoo/promptfoo",
+      "html_url": "https://github.com/promptfoo/promptfoo",
+      "description": "Test your prompts, agents, and RAGs. Red teaming/pentesting/vulnerability scanning for AI. Compare performance of GPT, Claude, Gemini, DeepSeek, and more. Simple declarative configs with command line and CI/CD integration.  Used by OpenAI and Anthropic.",
+      "stargazers_count": 28783,
+      "forks_count": 3123,
+      "pushed_at": "2026-12-24T00:17:20Z",
+      "archived": false
+    },
+    {
+      "full_name": "anthropics/skills",
+      "html_url": "https://github.com/anthropics/skills",
+      "description": "Public repository for Agent Skills",
+      "stargazers_count": 211395,
+      "forks_count": 24674,
+      "pushed_at": "2026-12-22T19:50:01Z",
+      "archived": false
+    }
+  ]
+}

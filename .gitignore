@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.runtime/
+.env
+.env.*
+!.env.example
+*.sqlite*
+*.db*
+coverage/
+test-results/
+playwright-report/
