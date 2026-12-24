@@ -1,0 +1,14 @@
+services:
+  prooflane:
+    build: .
+    ports:
+      - "127.0.0.1:4141:4141"
+    environment:
+      PROOFLANE_TOKEN: ${PROOFLANE_TOKEN:?Set a workspace token of at least 24 characters in .env}
+      PROOFLANE_ALLOWED_HOSTS: ${PROOFLANE_ALLOWED_HOSTS:-localhost,127.0.0.1}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    volumes:
+      - prooflane-data:/app/.runtime
+    restart: unless-stopped
+volumes:
+  prooflane-data:
