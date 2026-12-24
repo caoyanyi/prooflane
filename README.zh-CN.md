@@ -61,4 +61,4 @@ ssh -L 4141:127.0.0.1:4141 user@server
 - [架构与操作](docs/04-architecture-and-operations.zh-CN.md)：备份恢复、安全边界与常用操作。
 - [验证记录](docs/05-validation.zh-CN.md)：自动化测试和实际启动结果。
 
-这是 MIT 开源的单用户 MVP；无遥测和自动公开上传，不保证 Star 增长。详细能力边界和 Docker 用法见 [英文 README](README.md)。目前只创建本地 Git 仓库，后续由所有者提供 GitHub 远程地址再连接。
+这是 MIT 开源的单用户 MVP；无遥测和自动公开上传，不保证 Star 增长。详细能力边界和 Docker 用法见 [英文 README](README.md)。代码仓库：[caoyanyi/prooflane](https://github.com/caoyanyi/prooflane)。

@@ -1,6 +1,6 @@
 # Delivery checkpoint
 
-Project: Prooflane v0.1.0. Local Git repository: `/data/prooflane`, branch `main`. No remote configured, as requested by the owner.
+Project: Prooflane v0.1.0. Local Git repository: `/data/prooflane`, branch `main`. The owner supplied the GitHub repository after the local MVP checkpoint; `origin` is `git@github.com:caoyanyi/prooflane.git`.
 
 - [x] Research, product strategy and growth hypotheses with primary source links.
 - [x] Prioritized MVP requirements and v0.2 / v0.3 / v0.4 plans.

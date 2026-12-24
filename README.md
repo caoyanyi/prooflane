@@ -103,4 +103,4 @@ Chinese documentation includes the research evidence, prioritized MVP requiremen
 - [架构与操作](docs/04-architecture-and-operations.zh-CN.md)
 - [交付验证](docs/05-validation.zh-CN.md)
 
-Project name is provisional. This repository is local until its owner supplies a GitHub remote.
+Project name is provisional. Repository: [caoyanyi/prooflane](https://github.com/caoyanyi/prooflane).
